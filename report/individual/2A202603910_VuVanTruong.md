@@ -5,7 +5,7 @@
 - **Commit lời giải (chạy A/B/C/diagnose):** `b306163` · **Commit chẩn đoán trước reveal:** `d139433` (`docs: record diagnosis before reveal`), reveal ghi commit này trong `runs.csv`
 - **Fingerprint `solution.py`:** `89296e56d02a` (giống nhau ở mọi dòng của `results/runs.csv`)
 - **Tệp kết quả:** `src/av/results.json`, `src/av/results/A.csv`, `B.csv`, `C.csv`, `runs.csv`
-- **Verifier:** `python verify.py --mssv 2A202603910 --rerun`, xem mục cuối.
+- **Verifier:** `python verify.py --mssv 2A202603910 --rerun` → 60/60 PASS
 
 Mọi số dưới đây là kết quả **mô phỏng 2D FusionNight**, lấy từ `results.json`/CSV. "Tuning" là trung bình 4 seed tuning, "eval" là trung vị hoặc trung bình 4 seed eval như ghi rõ ở từng bảng.
 
@@ -124,7 +124,7 @@ python run_lab.py all --mssv 2A202603910   # đã chạy trước reveal
 python verify.py --mssv 2A202603910 --rerun
 ```
 
-**Kết quả verifier:** xem đầu ra `verify.py --rerun` ở cuối báo cáo.
+**Kết quả verifier:** `python verify.py --mssv 2A202603910 --rerun` → **60/60 mục PASS**, không có FAIL hay WARN. Gồm pytest TODO, ngưỡng eval, nhật ký đúng trình tự, commit chẩn đoán trước reveal, và chạy lại A/B/C/diagnose khớp trong dung sai.
 
 **Bonus (mã nguồn):** `ci_fuse` (covariance intersection, chọn ω cực tiểu trace(P) trên lưới 101 điểm), `oosm_reprocess` (chèn số đo muộn vào lịch sử, chạy lại từ snapshot, báo `ValueError` khi số đo nằm ngoài cửa sổ) và `cusum` (CUSUM một phía). Cả ba qua `test_bonus_*` trong `tests/test_todos.py`. Bonus không đổi pipeline chấm A–C.
 
